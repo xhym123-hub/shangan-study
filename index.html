@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>上岸计划</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="brand auth-brand">
+          <div class="brand-mark">岸</div>
+          <div>
+            <strong>上岸计划</strong>
+            <span>和好友一起备战江苏省考</span>
+          </div>
+        </div>
+        <div class="segment-control auth-tabs" id="authTabs">
+          <button class="active" data-auth-mode="login">登录</button>
+          <button data-auth-mode="register">注册</button>
+        </div>
+        <form id="authForm">
+          <label class="field-label" for="authUsername">用户名</label>
+          <input id="authUsername" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="字母、数字或下划线" />
+          <div id="registerFields" class="hidden">
+            <label class="field-label" for="authDisplayName">昵称</label>
+            <input id="authDisplayName" maxlength="20" placeholder="好友榜中显示的名字" />
+            <label class="field-label" for="authInviteCode">邀请码</label>
+            <input id="authInviteCode" maxlength="32" placeholder="向邀请人获取邀请码" />
+          </div>
+          <label class="field-label" for="authPassword">密码</label>
+          <input id="authPassword" required type="password" minlength="6" maxlength="72" placeholder="至少 6 位" />
+          <button class="primary-button full" id="authSubmitButton" type="submit">登录</button>
+        </form>
+        <p class="auth-hint" id="authHint">登录后，学习记录会同步到好友榜。</p>
+      </div>
+    </section>
+
+    <div class="app-shell auth-locked" id="appShell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">岸</div>
+          <div>
+            <strong>上岸计划</strong>
+            <span>公务员考试备考</span>
+          </div>
+        </div>
+        <nav class="side-nav" aria-label="主导航">
+          <button class="nav-item active" data-view="timer">
+            <span class="nav-icon">◷</span><span>专注</span>
+          </button>
+          <button class="nav-item" data-view="stats">
+            <span class="nav-icon">▥</span><span>总结</span>
+          </button>
+          <button class="nav-item" data-view="friends">
+            <span class="nav-icon">♧</span><span>好友榜</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="profile-button">
+            <span class="avatar">元</span>
+            <span><strong id="profileName">元敏</strong><small>备战 2027 江苏省考</small></span>
+            <span class="chevron">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="pageTitle">开始一次专注</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="themeToggle" aria-label="切换深色模式">☼</button>
+            <button class="icon-button" id="logoutButton" aria-label="退出登录">↪</button>
+          </div>
+        </header>
+
+        <section class="view active" id="timerView">
+          <div class="timer-layout">
+            <article class="timer-card">
+              <div class="segment-control" id="timerMode">
+                <button class="active" data-mode="countdown">倒计时</button>
+                <button data-mode="stopwatch">正向计时</button>
+              </div>
+              <div class="timer-ring" id="timerRing">
+                <div>
+                  <span id="timerStatus">准备专注</span>
+                  <strong id="timerDisplay">40:00</strong>
+                  <small id="timerSubjectText">请选择学习科目</small>
+                </div>
+              </div>
+              <div class="timer-actions">
+                <button class="secondary-button hidden" id="resetTimer">重置</button>
+                <button class="primary-button large hidden" id="startTimer">开始正向计时</button>
+                <button class="secondary-button hidden" id="finishTimer">结束</button>
+              </div>
+            </article>
+            <aside class="timer-settings">
+              <article class="panel">
+                <div class="card-heading">
+                  <h3>本次学习</h3>
+                  <span class="pill green">专注模式</span>
+                </div>
+                <label class="field-label" for="timerSubject">科目分类</label>
+                <select id="timerSubject"></select>
+                <button class="text-button manual-entry-button" id="manualEntryButton">＋ 手动补记学习时间</button>
+              </article>
+              <article class="panel">
+                <div class="card-heading">
+                  <h3>专注时长</h3>
+                  <span class="muted">休息 5 分钟</span>
+                </div>
+                <div class="duration-options" id="durationOptions">
+                  <button data-minutes="25">开始 25 分钟</button>
+                  <button data-minutes="40">开始 40 分钟</button>
+                  <button data-minutes="60">开始 60 分钟</button>
+                  <button data-minutes="90">开始 90 分钟</button>
+                </div>
+                <p class="hint" id="durationHint">选择科目后，点击时长即可开始倒计时。</p>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="statsView">
+          <article class="exam-summary-card">
+            <div>
+              <span class="pill blue">2027 江苏省考</span>
+              <h2>每一次专注，都在靠近上岸。</h2>
+              <p>考试日期按 2026 年 12 月 5 日计算</p>
+            </div>
+            <div class="exam-countdown">
+              <span>距离笔试还有</span>
+              <strong id="examCountdown">--<small>天</small></strong>
+            </div>
+          </article>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LEARNING REVIEW</p>
+              <h2>学习总结</h2>
+            </div>
+            <div class="segment-control small" id="statsPeriod">
+              <button class="active" data-period="week">本周</button><button data-period="month">本月</button>
+            </div>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card"><span>总学习时长</span><strong id="totalStudyMetric">0<span>m</span></strong><small class="positive" id="totalStudyCompare">较上周暂无记录</small></article>
+            <article class="metric-card"><span>学习次数</span><strong id="completedTaskMetric">0<span>次</span></strong><small id="taskCompletionMetric">已完成学习记录</small></article>
+            <article class="metric-card"><span>日均学习</span><strong id="dailyAverageMetric">0<span>m</span></strong><small class="positive" id="dailyAverageCompare">本周已学习 0 天</small></article>
+            <article class="metric-card"><span>连续打卡</span><strong id="streakMetric">0<span>天</span></strong><small id="checkinMetric">本周已打卡 0 天</small></article>
+          </div>
+          <div class="charts-grid">
+            <article class="panel chart-panel">
+              <div class="card-heading"><h3 id="trendTitle">每周学习趋势</h3><span class="muted">单位：小时</span></div>
+              <div class="bar-chart" id="barChart"></div>
+            </article>
+            <article class="panel chart-panel">
+              <div class="card-heading"><h3>科目分布</h3><span class="muted" id="subjectPeriodLabel">本周</span></div>
+              <div class="donut-wrap">
+                <div class="donut" id="subjectDonut"><div><strong id="subjectHours">0.0</strong><span>小时</span></div></div>
+                <div class="legend" id="legend"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="friendsView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">STUDY TOGETHER</p>
+              <h2>好友学习榜</h2>
+            </div>
+            <button class="primary-button small" id="inviteButton">邀请好友</button>
+          </div>
+          <div class="segment-control leaderboard-tabs">
+            <button data-period="today">今日</button><button class="active" data-period="week">本周</button><button data-period="month">本月</button>
+          </div>
+          <div class="podium" id="podium"></div>
+          <div class="leaderboard-list" id="leaderboardList"></div>
+          <article class="panel cheer-panel">
+            <div class="card-heading">
+              <h3>留言加油</h3>
+              <span class="muted">一起坚持，比独自努力更有力量</span>
+            </div>
+            <form class="cheer-form" id="cheerForm">
+              <select id="cheerFriend" aria-label="选择好友">
+              </select>
+              <input id="cheerMessage" maxlength="40" required placeholder="写一句简单的鼓励…" />
+              <button class="primary-button small" type="submit">送出加油</button>
+            </form>
+            <div class="cheer-list" id="cheerList"></div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="手机端导航">
+        <button class="nav-item active" data-view="timer"><span class="nav-icon">◷</span><span>专注</span></button>
+        <button class="nav-item" data-view="stats"><span class="nav-icon">▥</span><span>总结</span></button>
+        <button class="nav-item" data-view="friends"><span class="nav-icon">♧</span><span>好友</span></button>
+      </nav>
+    </div>
+
+    <dialog id="inviteDialog">
+      <form method="dialog">
+        <div class="dialog-heading"><h2>邀请好友一起学习</h2><button value="cancel" class="icon-button">×</button></div>
+        <p class="dialog-copy">好友通过邀请码注册后，会自动加入你的好友学习榜。</p>
+        <div class="invite-code"><span>邀请码</span><strong id="inviteCodeText">GK2027</strong></div>
+        <button class="primary-button full" id="copyInvite" type="button">复制邀请码</button>
+      </form>
+    </dialog>
+
+    <dialog id="manualEntryDialog">
+      <form method="dialog" id="manualEntryForm">
+        <div class="dialog-heading"><h2>补记学习时间</h2><button type="button" id="closeManualEntryDialog" class="icon-button">×</button></div>
+        <p class="dialog-copy">用于补记未开启计时器的线下学习，保存后会计入学习统计。</p>
+        <label class="field-label" for="manualSubject">科目分类</label>
+        <select id="manualSubject" required></select>
+        <label class="field-label" for="manualMinutes">实际学习时长</label>
+        <div class="input-suffix">
+          <input id="manualMinutes" required type="number" min="1" max="720" step="1" placeholder="例如：60" />
+          <span>分钟</span>
+        </div>
+        <label class="field-label" for="manualNote">备注（可选）</label>
+        <input id="manualNote" maxlength="80" placeholder="例如：图书馆完成一套资料分析练习" />
+        <button class="primary-button full" value="default" type="submit">保存补记</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

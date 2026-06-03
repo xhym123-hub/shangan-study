@@ -1,0 +1,16 @@
+{
+  "name": "shangan-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "江苏省公务员考试多人备考打卡程序",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check netlify/functions/api.js && node --check app.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
